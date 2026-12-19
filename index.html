@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serenad</title>
+<meta name="description" content="Makam ve Batı notası tarayıcı, transpoze uygulaması">
+<link rel="icon" href="simge.png">
+<!--
+  Notalardaki QR bu sayfayı açar (19 Aralık 2026, kullanıcının kararı: tek akıllı QR).
+  Telefona bakar: Android → Google Play, iPhone/iPad → App Store. Mağazası henüz açılmamış
+  telefonda ve bilgisayarda sayfada kalır. Basılmış notalardaki QR değişmediği için bu sayfanın
+  ADRESİ HİÇ DEĞİŞMEMELİ; yayınlanınca yalnız aşağıdaki iki ayar doldurulur.
+  Sayfa hiçbir bilgi toplamaz, çerez kullanmaz, başka siteden dosya yüklemez.
+-->
+<script>
+var PLAY = '';        // yayınlanınca: 'https://play.google.com/store/apps/details?id=com.serenad.app'
+var APP_STORE = '';   // yayınlanınca: 'https://apps.apple.com/app/id…'
+
+function cihaz(ua, dokunma) {
+  if (/android/i.test(ua)) return 'android';
+  if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+  if (/macintosh/i.test(ua) && dokunma > 1) return 'ios';   // iPad kendini Mac diye tanıtıyor
+  return 'diger';
+}
+function hedef(c, play, appStore) {
+  return c === 'android' ? play : c === 'ios' ? appStore : '';
+}
+var CIHAZ = cihaz(navigator.userAgent, navigator.maxTouchPoints || 0);
+var HEDEF = hedef(CIHAZ, PLAY, APP_STORE);
+if (HEDEF) location.replace(HEDEF);
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #EFE3D5; color: #2B1A10; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 400px; margin: 24px; padding: 36px 28px; background: #FBF3EC;
+         border: 1px solid #E2D3C3; border-radius: 24px; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 24px; }
+  h1 { margin: 16px 0 6px; font: italic 700 36px/1.2 Georgia, "Times New Roman", serif; }
+  p { margin: 0 0 24px; line-height: 1.5; color: #5F4B3E; }
+  a, .yakinda { display: block; margin-top: 12px; padding: 14px; border-radius: 28px; font-weight: 600; }
+  a { background: #8D451C; color: #fff; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #2B1A10; outline-offset: 2px; }
+  #gizlilik { margin-top: 20px; padding: 6px; background: none; color: #6B5648; font-weight: 400; font-size: 14px; text-decoration: underline; }
+  .yakinda { border: 1px solid #D9C6B4; color: #6B5648; }
+</style>
+</head>
+<body>
+<main>
+  <img src="simge.png" alt="">
+  <h1>Serenad</h1>
+  <p id="aciklama">Makam ve Batı notasını tarar, istediğiniz sese çevirir.</p>
+  <div id="magazalar"></div>
+  <a id="gizlilik" href="gizlilik.html">Gizlilik politikası</a>
+</main>
+<script>
+(function () {
+  var tr = /^tr/i.test(navigator.language || 'tr');
+  if (!tr) {
+    document.documentElement.lang = 'en';
+    document.getElementById('aciklama').textContent = 'Scans makam and Western sheet music and transposes it to the key you want.';
+    document.getElementById('gizlilik').textContent = 'Privacy policy';
+  }
+  function ekle(ad, adres) {
+    var e = document.createElement(adres ? 'a' : 'div');
+    if (adres) { e.href = adres; e.textContent = ad; }
+    else { e.className = 'yakinda'; e.textContent = ad + (tr ? ' — yakında' : ' — coming soon'); }
+    document.getElementById('magazalar').appendChild(e);
+  }
+  if (CIHAZ !== 'ios') ekle('Google Play', PLAY);
+  if (CIHAZ !== 'android') ekle('App Store', APP_STORE);
+})();
+</script>
+<noscript><p style="position:fixed;bottom:8px;left:0;right:0;text-align:center">Serenad: Google Play / App Store</p></noscript>
+</body>
+</html>
