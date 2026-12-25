@@ -36,23 +36,26 @@ if (HEDEF) location.replace(HEDEF);
          background: #EFE3D5; color: #2B1A10; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { width: 100%; max-width: 400px; margin: 24px; padding: 36px 28px; background: #FBF3EC;
          border: 1px solid #E2D3C3; border-radius: 24px; text-align: center; }
-  img { width: 112px; height: 112px; border-radius: 24px; }
-  h1 { margin: 16px 0 6px; font: italic 700 36px/1.2 Georgia, "Times New Roman", serif; }
+  img { width: 120px; height: 120px; object-fit: contain; display: block; margin: 0 auto; }
+  h1 { margin: 14px 0 6px; font: italic 700 36px/1.2 Georgia, "Times New Roman", serif; }
   p { margin: 0 0 24px; line-height: 1.5; color: #5F4B3E; }
   a, .yakinda { display: block; margin-top: 12px; padding: 14px; border-radius: 28px; font-weight: 600; }
   a { background: #8D451C; color: #fff; text-decoration: none; }
   a:focus-visible { outline: 3px solid #2B1A10; outline-offset: 2px; }
-  #gizlilik { margin-top: 20px; padding: 6px; background: none; color: #6B5648; font-weight: 400; font-size: 14px; text-decoration: underline; }
+  .altlink { margin-top: 20px; font-size: 14px; color: #6B5648; }
+  .altlink a { display: inline; margin: 0 6px; padding: 4px; background: none; color: #6B5648; font-weight: 400; text-decoration: underline; }
   .yakinda { border: 1px solid #D9C6B4; color: #6B5648; }
 </style>
 </head>
 <body>
 <main>
-  <img src="simge.png" alt="">
+  <img src="simge.png" alt="Serenad">
   <h1>Serenad</h1>
   <p id="aciklama">Makam ve Batı notasını tarar, istediğiniz sese çevirir.</p>
   <div id="magazalar"></div>
-  <a id="gizlilik" href="gizlilik.html">Gizlilik politikası</a>
+  <div class="altlink">
+    <a id="gizlilik" href="gizlilik.html">Gizlilik politikası</a>·<a id="sartlar" href="sartlar.html">Kullanım şartları</a>
+  </div>
 </main>
 <script>
 (function () {
@@ -61,6 +64,7 @@ if (HEDEF) location.replace(HEDEF);
     document.documentElement.lang = 'en';
     document.getElementById('aciklama').textContent = 'Scans makam and Western sheet music and transposes it to the key you want.';
     document.getElementById('gizlilik').textContent = 'Privacy policy';
+    document.getElementById('sartlar').textContent = 'Terms of use';
   }
   function ekle(ad, adres) {
     var e = document.createElement(adres ? 'a' : 'div');
@@ -68,8 +72,8 @@ if (HEDEF) location.replace(HEDEF);
     else { e.className = 'yakinda'; e.textContent = ad + (tr ? ' — yakında' : ' — coming soon'); }
     document.getElementById('magazalar').appendChild(e);
   }
-  if (CIHAZ !== 'ios') ekle('Google Play', PLAY);
-  if (CIHAZ !== 'android') ekle('App Store', APP_STORE);
+  ekle('Google Play', PLAY);
+  ekle('App Store', APP_STORE);
 })();
 </script>
 <noscript><p style="position:fixed;bottom:8px;left:0;right:0;text-align:center">Serenad: Google Play / App Store</p></noscript>
